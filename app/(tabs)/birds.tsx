@@ -1,0 +1,8 @@
+import React from 'react';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { BIRDS } from '@/lib/birds';
+import { colors } from '@/lib/theme';
+import { Card, ScreenTitle } from '@/components/ui';
+export default function BirdsScreen(){ return <SafeAreaView style={styles.safe} edges={['top']}><ScrollView contentContainerStyle={styles.content}><ScreenTitle title="Your Birds" subtitle="Each bird changes how long a real delivery takes." /><View style={{gap:11}}>{BIRDS.map((b)=><Card key={b.id}><View style={styles.row}><View style={styles.bird}><Text style={{fontSize:34}}>{b.emoji}</Text></View><View style={{flex:1}}><Text style={styles.name}>{b.name}</Text><Text style={styles.species}>{b.species} · {b.speed} km/h</Text><Text style={styles.note}>{b.note}</Text></View></View></Card>)}</View><Card style={{marginTop:16,backgroundColor:colors.sky}}><Text style={styles.name}>More personality is coming</Text><Text style={styles.note}>The backend already stores the bird type per trip, so bird leveling, rest stops, weather events, cosmetics, and achievements can be layered on without changing the core message model.</Text></Card></ScrollView></SafeAreaView> }
+const styles=StyleSheet.create({safe:{flex:1,backgroundColor:colors.cream},content:{padding:18,paddingBottom:32},row:{flexDirection:'row',alignItems:'center',gap:14},bird:{width:64,height:64,borderRadius:20,backgroundColor:colors.sky,alignItems:'center',justifyContent:'center'},name:{fontSize:18,fontWeight:'900',color:colors.ink},species:{color:colors.muted,marginTop:2,fontWeight:'700'},note:{color:colors.muted,lineHeight:20,marginTop:6}});

@@ -1,0 +1,6 @@
+project_id = "birdpost"
+
+# Function-specific gateway settings.
+# delete-account keeps the default verify_jwt=true because it is called by an authenticated user.
+[functions.deliver-due-notifications]
+verify_jwt = false
